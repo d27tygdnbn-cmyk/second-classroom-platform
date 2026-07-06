@@ -1,0 +1,1429 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>桂林信息科技学院 | 第二课堂趣活动学生端使用手册官网</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft YaHei", sans-serif;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            background-color: #f0f4f8;
+            color: #2c3e50;
+            line-height: 1.8;
+            padding-top: 210px;
+        }
+        /* ========== 顶部固定导航容器 ========== */
+        .fixed-nav-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+        }
+        .top-header-bar {
+            width: 100%;
+            background: #1565c0;
+            padding: 6px 120px;
+            font-size: 13px;
+            display: flex;
+            justify-content: space-between;
+        }
+        .top-notice span {
+            margin-right: 32px;
+            color: #fff;
+        }
+        .top-link a {
+            color: #fff;
+            text-decoration: underline;
+            margin-left: 20px;
+            cursor: pointer;
+        }
+        .top-link a:hover {
+            color: #e3f2fd;
+        }
+        .main-nav {
+            width: 100%;
+            background: #2196f3;
+            padding: 36px 120px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 2px solid #1976d2;
+            box-shadow: 0 2px 8px rgba(33, 150, 243, 0.2);
+        }
+        .school-logo {
+            display: flex;
+            align-items: center;
+        }
+        .school-logo img {
+            height: 56px;
+            width: auto;
+            filter: grayscale(1) contrast(1000%) invert(1);
+            mix-blend-mode: screen;
+        }
+        /* 搜索框 */
+        .search-box {
+            display: flex;
+            align-items: center;
+            background: rgba(255,255,255,0.2);
+            border-radius: 20px;
+            padding: 6px 16px;
+            width: 280px;
+        }
+        .search-box input {
+            background: transparent;
+            border: none;
+            outline: none;
+            color: #fff;
+            font-size: 14px;
+            flex: 1;
+        }
+        .search-box input::placeholder {
+            color: #bbdefb;
+        }
+        .search-box button {
+            background: none;
+            border: none;
+            color: #fff;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        /* ========== 前言介绍Banner ========== */
+        .intro-banner {
+            width: 100%;
+            background: linear-gradient(140deg, #2196f3, #64b5f6);
+            padding: 70px 120px;
+        }
+        .intro-tag {
+            display: inline-block;
+            background: rgba(255,255,255,0.25);
+            color: #fff;
+            padding: 5px 18px;
+            border-radius: 30px;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+        .intro-title {
+            font-size: 40px;
+            color: #ffffff;
+            margin-bottom: 20px;
+        }
+        .intro-desc {
+            max-width: 1100px;
+            font-size: 16px;
+            color: #f0f7ff;
+            line-height: 1.9;
+            margin-bottom: 30px;
+        }
+        .intro-feature-wrap {
+            display: flex;
+            gap: 20px;
+        }
+        .intro-feature-item {
+            flex: 1;
+            background: rgba(255,255,255,0.15);
+            padding: 18px;
+            border-radius: 8px;
+            border-left: 3px solid #fff;
+            backdrop-filter: blur(10px);
+        }
+        .intro-feature-item h4 {
+            font-size: 18px;
+            color: #fff;
+            margin-bottom: 8px;
+        }
+        .intro-feature-item p {
+            font-size: 14px;
+            color: #e3f2fd;
+        }
+        /* ========== 标签导航栏 ========== */
+        .tab-nav {
+            width: 100%;
+            background: #fff;
+            padding: 0 120px;
+            display: flex;
+            gap: 0;
+            border-bottom: 1px solid #d0e0f0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+        }
+        .tab-nav-item {
+            padding: 16px 28px;
+            color: #607d8b;
+            font-size: 15px;
+            cursor: pointer;
+            transition: 0.2s;
+            position: relative;
+            font-weight: 500;
+            border-bottom: 3px solid transparent;
+        }
+        .tab-nav-item:hover {
+            color: #2196f3;
+        }
+        .tab-nav-item.active {
+            color: #2196f3;
+            border-bottom-color: #2196f3;
+        }
+        /* ========== 总标题 ========== */
+        .banner-title {
+            padding: 40px 120px 20px;
+            background: #fff;
+        }
+        .banner-tag {
+            color: #90a4ae;
+            font-size: 14px;
+            letter-spacing: 2px;
+            margin-bottom: 12px;
+        }
+        .banner-main-title {
+            font-size: 42px;
+            font-weight: bold;
+            color: #1565c0;
+        }
+        .banner-main-title span {
+            color: #2196f3;
+        }
+        /* ========== 主内容区 ========== */
+        .main-wrapper {
+            display: flex;
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 40px 120px;
+            gap: 40px;
+        }
+        .container {
+            flex: 1;
+            min-width: 0;
+        }
+        /* ========== 侧边目录导航 ========== */
+        .side-nav {
+            width: 200px;
+            flex-shrink: 0;
+            position: sticky;
+            top: 178px;
+            align-self: flex-start;
+        }
+        .side-nav-title {
+            font-size: 14px;
+            font-weight: bold;
+            color: #1565c0;
+            margin-bottom: 12px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #2196f3;
+        }
+        .side-nav-list {
+            list-style: none;
+        }
+        .side-nav-list li {
+            margin: 6px 0;
+        }
+        .side-nav-list a {
+            display: block;
+            padding: 6px 12px;
+            font-size: 13px;
+            color: #607d8b;
+            text-decoration: none;
+            border-radius: 4px;
+            transition: 0.2s;
+            border-left: 2px solid transparent;
+        }
+        .side-nav-list a:hover,
+        .side-nav-list a.active {
+            color: #2196f3;
+            background: #e3f2fd;
+            border-left-color: #2196f3;
+        }
+        /* ========== 模块标题样式 ========== */
+        .module-section {
+            margin-bottom: 70px;
+            scroll-margin-top: 188px;
+        }
+        .module-title {
+            font-size: 24px;
+            font-weight: bold;
+            color: #1565c0;
+            margin-bottom: 12px;
+            padding-left: 12px;
+            border-left: 4px solid #2196f3;
+        }
+        .module-entry {
+            background: #e3f2fd;
+            padding: 10px 20px;
+            border-radius: 4px;
+            font-size: 14px;
+            color: #1565c0;
+            margin-bottom: 30px;
+            border-left: 3px solid #2196f3;
+        }
+        .module-entry strong {
+            color: #0d47a1;
+        }
+        /* ========== 功能卡片网格 ========== */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+        }
+        .feature-card {
+            background: #fff;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 12px rgba(33, 150, 243, 0.1);
+            border: 1px solid #bbdefb;
+            transition: 0.3s;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+        .feature-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 8px 24px rgba(33, 150, 243, 0.2);
+            border-color: #2196f3;
+        }
+        .feature-card-img {
+            width: 100%;
+            height: 280px;
+            overflow: hidden;
+            background: #f5f9fc;
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            padding: 16px;
+            flex-shrink: 0;
+            cursor: zoom-in;
+        }
+        .feature-card-img img {
+            width: auto;
+            height: 100%;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            transition: 0.3s;
+        }
+        .feature-card:hover .feature-card-img img {
+            transform: scale(1.03);
+        }
+        .feature-card-body {
+            padding: 16px 18px 20px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        .feature-card-title {
+            font-size: 16px;
+            font-weight: bold;
+            color: #1565c0;
+            margin-bottom: 8px;
+        }
+        .feature-card-desc {
+            font-size: 13px;
+            color: #607d8b;
+            line-height: 1.6;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        /* ========== 步骤卡片 ========== */
+        .step-card {
+            position: relative;
+        }
+        .step-badge {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background: #2196f3;
+            color: #fff;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 15px;
+            font-weight: bold;
+            z-index: 2;
+            box-shadow: 0 2px 6px rgba(33, 150, 243, 0.4);
+        }
+        /* ========== 其他板块卡片 ========== */
+        .info-card {
+            background: #fff;
+            border-radius: 10px;
+            padding: 28px 32px;
+            margin-bottom: 36px;
+            box-shadow: 0 2px 12px rgba(33, 150, 243, 0.08);
+            border: 1px solid #d0e0f0;
+            border-left: 4px solid #2196f3;
+            scroll-margin-top: 188px;
+        }
+        .info-card h2 {
+            font-size: 22px;
+            margin-bottom: 20px;
+            color: #1565c0;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #e0ecf7;
+        }
+        .info-card h3 {
+            font-size: 18px;
+            margin: 24px 0 12px;
+            color: #1976d2;
+        }
+        .info-card h4 {
+            font-size: 16px;
+            margin: 18px 0 8px;
+            color: #2196f3;
+        }
+        .info-card p, .info-card li {
+            font-size: 15px;
+            color: #37474f;
+            margin: 6px 0;
+        }
+        .info-card ul {
+            padding-left: 24px;
+            margin: 10px 0;
+        }
+        .tips-box {
+            background: #fff8e1;
+            border-left: 4px solid #ffb300;
+            padding: 12px 18px;
+            margin: 16px 0;
+            border-radius: 0 6px 6px 0;
+        }
+        .tips-box strong {
+            color: #e65100;
+        }
+        /* ========== FAQ折叠展开 ========== */
+        .faq-item {
+            border-bottom: 1px solid #e0ecf7;
+        }
+        .faq-item:last-child {
+            border-bottom: none;
+        }
+        .faq-question {
+            padding: 14px 0;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 15px;
+            font-weight: 500;
+            color: #1565c0;
+            transition: 0.2s;
+        }
+        .faq-question:hover {
+            color: #2196f3;
+        }
+        .faq-question .arrow {
+            transition: 0.3s;
+            font-size: 12px;
+            color: #90a4ae;
+        }
+        .faq-item.open .faq-question .arrow {
+            transform: rotate(180deg);
+        }
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+        .faq-item.open .faq-answer {
+            max-height: 200px;
+        }
+        .faq-answer p {
+            padding-bottom: 14px;
+            color: #607d8b;
+            font-size: 14px;
+        }
+        /* ========== 资料下载 ========== */
+        .download-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        .download-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: linear-gradient(135deg, #f8fafc, #f1f5f9);
+            border-radius: 10px;
+            padding: 15px 20px;
+            border: 1px solid #e2e8f0;
+            transition: all 0.3s ease;
+        }
+        .download-item:hover {
+            background: linear-gradient(135deg, #e0f2fe, #bae6fd);
+            border-color: #38bdf8;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(56, 189, 248, 0.2);
+        }
+        .download-item-left {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .download-icon {
+            font-size: 28px;
+        }
+        .download-info {
+            display: flex;
+            flex-direction: column;
+        }
+        .download-title {
+            font-weight: bold;
+            color: #1e293b;
+            font-size: 15px;
+        }
+        .download-desc {
+            color: #64748b;
+            font-size: 13px;
+            margin-top: 4px;
+        }
+        .download-btn {
+            background: #2196f3;
+            color: #fff;
+            padding: 8px 20px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: bold;
+            transition: all 0.2s;
+            white-space: nowrap;
+        }
+        .download-btn:hover {
+            background: #1976d2;
+            transform: scale(1.05);
+        }
+        /* ========== 图片放大查看（Lightbox） ========== */
+        .lightbox {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.85);
+            z-index: 9999;
+            align-items: center;
+            justify-content: center;
+            cursor: zoom-out;
+        }
+        .lightbox.show {
+            display: flex;
+        }
+        .lightbox img {
+            max-width: 90%;
+            max-height: 90%;
+            border-radius: 8px;
+            box-shadow: 0 0 40px rgba(0,0,0,0.5);
+        }
+        .lightbox-close {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            color: #fff;
+            font-size: 30px;
+            cursor: pointer;
+            background: none;
+            border: none;
+        }
+        /* ========== 回到顶部按钮 ========== */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 48px;
+            height: 48px;
+            background: #2196f3;
+            color: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(33, 150, 243, 0.4);
+            transition: 0.3s;
+            opacity: 0;
+            visibility: hidden;
+            z-index: 999;
+            font-size: 20px;
+        }
+        .back-to-top.show {
+            opacity: 1;
+            visibility: visible;
+        }
+        .back-to-top:hover {
+            background: #1976d2;
+            transform: translateY(-3px);
+        }
+        
+        /* ========== 页脚 ========== */
+        footer {
+            width: 100%;
+            padding: 30px 120px;
+            background: #1565c0;
+            margin-top: 60px;
+            border-top: 3px solid #2196f3;
+            text-align: center;
+            color: #bbdefb;
+            font-size: 14px;
+        }
+        /* ========== 搜索高亮 ========== */
+        .highlight {
+            background: #fff59d;
+            padding: 2px 4px;
+            border-radius: 2px;
+        }
+        /* ========== 响应式适配 ========== */
+        @media (max-width: 1200px) {
+            .card-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            .side-nav {
+                display: none;
+            }
+        }
+        @media (max-width: 900px) {
+            .top-header-bar, .main-nav, .intro-banner, .banner-title, .tab-nav, footer {
+                padding-left: 30px;
+                padding-right: 30px;
+            }
+            .main-wrapper {
+                padding: 30px;
+            }
+            .download-item {
+                flex-direction: column;
+                gap: 12px;
+                align-items: flex-start;
+            }
+            .download-btn {
+                width: 100%;
+                text-align: center;
+            }
+            .card-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .intro-feature-wrap {
+                flex-wrap: wrap;
+            }
+            .intro-feature-item {
+                flex: 1 1 45%;
+            }
+            .banner-main-title {
+                font-size: 32px;
+            }
+            .search-box {
+                width: 200px;
+            }
+        }
+        @media (max-width: 600px) {
+            .card-grid {
+                grid-template-columns: 1fr;
+            }
+            .intro-title {
+                font-size: 24px;
+            }
+            .banner-main-title {
+                font-size: 20px;
+            }
+            .tab-nav {
+                overflow-x: auto;
+                white-space: nowrap;
+                -webkit-overflow-scrolling: touch;
+            }
+            .tab-nav-item {
+                padding: 12px 14px;
+                font-size: 12px;
+                flex-shrink: 0;
+            }
+            .search-box {
+                display: none;
+            }
+            .top-header-bar {
+                flex-wrap: wrap;
+                gap: 8px;
+            }
+            .top-notice span {
+                display: block;
+                margin-right: 0;
+            }
+            .top-link {
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+            .school-logo img {
+                height: 40px;
+            }
+            .intro-banner {
+                padding: 20px 15px;
+            }
+            .intro-feature-wrap {
+                flex-direction: column;
+                gap: 10px;
+            }
+            .intro-feature-item {
+                flex: none;
+            }
+            .main-wrapper {
+                padding: 15px;
+            }
+            .info-card {
+                padding: 15px;
+            }
+            .feature-card {
+                padding: 10px;
+            }
+        }
+        /* ========== 打印样式 ========== */
+        @media print {
+            .top-header-bar, .main-nav, .tab-nav, .side-nav, .back-to-top, .lightbox {
+            display: none !important;
+        }
+            .intro-banner {
+                background: #fff !important;
+                color: #000 !important;
+                padding: 20px 0;
+            }
+            .intro-title, .intro-desc, .intro-feature-item h4, .intro-feature-item p {
+                color: #000 !important;
+            }
+            .intro-feature-item {
+                background: #f5f5f5 !important;
+                border: 1px solid #ddd;
+            }
+            .feature-card {
+                break-inside: avoid;
+                box-shadow: none;
+                border: 1px solid #ccc;
+            }
+            .info-card {
+                break-inside: avoid;
+                box-shadow: none;
+                border: 1px solid #ccc;
+            }
+            body {
+                background: #fff;
+            }
+            footer {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="fixed-nav-container">
+        <div class="top-header-bar">
+            <div class="top-notice">
+                <span>通知：2026学年第二课堂积分申报通道已全面开放</span>
+                <span>速报 | 趣活动平台新版本功能上线</span>
+            </div>
+            <div class="top-link">
+                <a href="https://www.guit.edu.cn" target="_blank">校园官网首页</a>
+                <a href="https://funactivity.wisedu.com/" target="_blank">辅导猫官网</a>
+                <a href="https://www.guit.edu.cn/xs/" target="_blank">团委官网</a>
+            </div>
+        </div>
+        <div class="main-nav">
+            <div class="school-logo">
+                <img src="https://aka.doubaocdn.com/s/AFzc1wi61H" alt="桂林信息科技学院">
+            </div>
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="搜索操作说明...">
+                <button onclick="searchContent()">🔍</button>
+            </div>
+        </div>
+        <!-- 标签导航栏 -->
+        <div class="tab-nav">
+            <div class="tab-nav-item active" data-target="module-activity">🎯 校园活动参与</div>
+            <div class="tab-nav-item" data-target="module-my">👤 我的中心</div>
+            <div class="tab-nav-item" data-target="module-apply">📝 积分申请</div>
+            <div class="tab-nav-item" data-target="module-report">📈 成绩单</div>
+            <div class="tab-nav-item" data-target="module-system">⚙️ 系统说明</div>
+            <div class="tab-nav-item" data-target="module-faq">❓ 常见问题</div>
+        </div>
+    </div>
+
+    <!-- 可编辑正文区开始 -->
+    <div contenteditable="true">
+
+        <!-- ===== 前言介绍Banner（保留） ===== -->
+        <div class="intro-banner">
+            <div class="intro-tag">平台总览 · 手册前言</div>
+            <h1 class="intro-title">桂林信息科技学院第二课堂「趣活动」平台介绍</h1>
+            <div class="intro-desc">
+                桂林信息科技学院第二课堂趣活动平台是校团委搭建的一站式第二课堂数字化管理系统，面向全体在校生统一统筹创新创业、数字素养、职业素养、体育、美育、劳育六大类第二课堂活动。
+                <br><br>
+                平台打通活动参与、积分获取、学分认定全流程，学生可在线完成活动报名、扫码签到、作品投稿、赛事投票；同时支持自主上传证书申报积分，自动生成可视化第二课堂成绩单，满足毕业学分要求。
+                <br><br>
+                本手册为学生端专属操作指南，完整覆盖平台全部功能操作步骤，图文结合讲解使用流程，帮助学生快速熟悉平台操作，规范参与第二课堂活动。
+            </div>
+            <div class="intro-feature-wrap">
+                <div class="intro-feature-item">
+                    <h4>全类型活动参与</h4>
+                    <p>报名、签到、投稿、投票、留言、相册、获奖公示一体化</p>
+                </div>
+                <div class="intro-feature-item">
+                    <h4>线上积分双渠道</h4>
+                    <p>活动自动积分+证书自主申报积分，统一核算学分</p>
+                </div>
+                <div class="intro-feature-item">
+                    <h4>可视化成绩档案</h4>
+                    <p>雷达图、分学年积分统计，实时查看学分完成进度</p>
+                </div>
+                <div class="intro-feature-item">
+                    <h4>电子证书永久存档</h4>
+                    <p>所有活动获奖证书线上保存，随时下载打印使用</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 总标题 -->
+        <div class="banner-title">
+            <div class="banner-tag">STUDENT OPERATION MANUAL</div>
+            <div class="banner-main-title">六大核心板块，<span>一站式</span>第二课堂操作指南</div>
+        </div>
+
+    </div>
+
+    <!-- 主内容 + 侧边目录 -->
+    <div class="main-wrapper">
+
+        <!-- 主内容 -->
+        <div class="container" contenteditable="true">
+
+            <!-- ========================================== -->
+            <!-- 模块一：校园活动参与 -->
+            <!-- ========================================== -->
+            <div class="module-section" id="module-activity">
+                <div class="module-title">🎯 校园活动参与</div>
+                <div class="module-entry">
+                    <strong>入口：</strong>系统首页「活动页面」，一站式完成报名、签到、投稿、投票等全部操作
+                </div>
+                <div class="card-grid">
+                    <div class="feature-card">
+                        <div class="feature-card-img" onclick="openLightbox(this)">
+                            <img src="https://aka.doubaocdn.com/s/3WpI1wi5VK" alt="活动详情查看" loading="lazy">
+                        </div>
+                        <div class="feature-card-body">
+                            <div class="feature-card-title">活动详情查看</div>
+                            <div class="feature-card-desc">查看活动时间、积分、举办单位、须知等详细信息</div>
+                        </div>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-card-img" onclick="openLightbox(this)">
+                            <img src="https://aka.doubaocdn.com/s/iS8g1wi5VK" alt="活动报名" loading="lazy">
+                        </div>
+                        <div class="feature-card-body">
+                            <div class="feature-card-title">活动报名</div>
+                            <div class="feature-card-desc">活动开放时段点击「我要报名」，一键参与活动</div>
+                        </div>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-card-img" onclick="openLightbox(this)">
+                            <img src="https://aka.doubaocdn.com/s/SHDW1wi5VK" alt="扫码签到签退" loading="lazy">
+                        </div>
+                        <div class="feature-card-body">
+                            <div class="feature-card-title">扫码签到签退</div>
+                            <div class="feature-card-desc">活动现场扫描主办方二维码，自动记录参与记录</div>
+                        </div>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-card-img" onclick="openLightbox(this)">
+                            <img src="https://aka.doubaocdn.com/s/nVKD1wi5VU" alt="作品征集上传" loading="lazy">
+                        </div>
+                        <div class="feature-card-body">
+                            <div class="feature-card-title">作品征集上传</div>
+                            <div class="feature-card-desc">支持doc/ppt/pdf等格式，单文件≤20MB提交参赛</div>
+                        </div>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-card-img" onclick="openLightbox(this)">
+                            <img src="https://aka.doubaocdn.com/s/NTGU1wi5Va" alt="活动投票" loading="lazy">
+                        </div>
+                        <div class="feature-card-body">
+                            <div class="feature-card-title">活动投票</div>
+                            <div class="feature-card-desc">按规则每日限定投票次数，为参赛作品投票</div>
+                        </div>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-card-img" onclick="openLightbox(this)">
+                            <img src="https://aka.doubaocdn.com/s/FqLV1wi5Va" alt="留言墙互动" loading="lazy">
+                        </div>
+                        <div class="feature-card-body">
+                            <div class="feature-card-title">留言墙互动</div>
+                            <div class="feature-card-desc">在活动留言区发布评论，与其他同学互动</div>
+                        </div>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-card-img" onclick="openLightbox(this)">
+                            <img src="https://aka.doubaocdn.com/s/fQtu1wi5Va" alt="相册照片上传" loading="lazy">
+                        </div>
+                        <div class="feature-card-body">
+                            <div class="feature-card-title">相册照片上传</div>
+                            <div class="feature-card-desc">上传活动现场照片，留存美好回忆</div>
+                        </div>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-card-img" onclick="openLightbox(this)">
+                            <img src="https://aka.doubaocdn.com/s/1hfv1wi5Vf" alt="获奖公示" loading="lazy">
+                        </div>
+                        <div class="feature-card-body">
+                            <div class="feature-card-title">获奖公示</div>
+                            <div class="feature-card-desc">查看活动一/二/三等奖获奖学院和名单</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========================================== -->
+            <!-- 模块二：我的活动 / 积分 / 奖项 -->
+            <!-- ========================================== -->
+            <div class="module-section" id="module-my">
+                <div class="module-title">👤 我的活动 / 积分 / 奖项</div>
+                <div class="module-entry">
+                    <strong>入口：</strong>底部导航「我的」，统一管理全部个人第二课堂数据
+                </div>
+                <div class="card-grid">
+                    <div class="feature-card">
+                        <div class="feature-card-img" onclick="openLightbox(this)">
+                            <img src="https://aka.doubaocdn.com/s/WpId1wi5Vf" alt="已参与活动" loading="lazy">
+                        </div>
+                        <div class="feature-card-body">
+                            <div class="feature-card-title">已参与活动</div>
+                            <div class="feature-card-desc">查看所有报名活动，标注报名/签到/投稿审核状态</div>
+                        </div>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-card-img" onclick="openLightbox(this)">
+                            <img src="https://aka.doubaocdn.com/s/U15z1wi5Vk" alt="积分分类统计" loading="lazy">
+                        </div>
+                        <div class="feature-card-body">
+                            <div class="feature-card-title">积分分类统计</div>
+                            <div class="feature-card-desc">六大模块：创新创业/数字素养/职业素养/体育/美育/劳育</div>
+                        </div>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-card-img" onclick="openLightbox(this)">
+                            <img src="https://aka.doubaocdn.com/s/QFRg1wi5Vk" alt="积分明细流水" loading="lazy">
+                        </div>
+                        <div class="feature-card-body">
+                            <div class="feature-card-title">积分明细流水</div>
+                            <div class="feature-card-desc">逐条查看每笔积分获取时间、来源、所属模块</div>
+                        </div>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-card-img" onclick="openLightbox(this)">
+                            <img src="https://aka.doubaocdn.com/s/0EMN1wi5Vf" alt="获奖电子证书" loading="lazy">
+                        </div>
+                        <div class="feature-card-body">
+                            <div class="feature-card-title">获奖电子证书</div>
+                            <div class="feature-card-desc">存储全部活动奖项，支持证书下载保存</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========================================== -->
+            <!-- 模块三：第二课堂积分自主申请 -->
+            <!-- ========================================== -->
+            <div class="module-section" id="module-apply">
+                <div class="module-title">📝 第二课堂积分自主申请</div>
+                <div class="module-entry">
+                    <strong>适用场景：</strong>四六级、校外竞赛、志愿服务等无自动积分的成果
+                </div>
+                <div class="card-grid">
+                    <div class="feature-card step-card">
+                        <div class="step-badge">1</div>
+                        <div class="feature-card-img" onclick="openLightbox(this)">
+                            <img src="https://aka.doubaocdn.com/s/UU3Q1wi5Vr" alt="进入趣活动" loading="lazy">
+                        </div>
+                        <div class="feature-card-body">
+                            <div class="feature-card-title">第一步：进入趣活动</div>
+                            <div class="feature-card-desc">校园服务中心找到「趣活动」图标进入系统</div>
+                        </div>
+                    </div>
+                    <div class="feature-card step-card">
+                        <div class="step-badge">2</div>
+                        <div class="feature-card-img" onclick="openLightbox(this)">
+                            <img src="https://aka.doubaocdn.com/s/Ks3W1wi5Vr" alt="打开成绩单" loading="lazy">
+                        </div>
+                        <div class="feature-card-body">
+                            <div class="feature-card-title">第二步：打开成绩单</div>
+                            <div class="feature-card-desc">底部切换「成绩单」，点击「申请积分」按钮</div>
+                        </div>
+                    </div>
+                    <div class="feature-card step-card">
+                        <div class="step-badge">3</div>
+                        <div class="feature-card-img" onclick="openLightbox(this)">
+                            <img src="https://aka.doubaocdn.com/s/rpaE1wi5Vr" alt="选择模块" loading="lazy">
+                        </div>
+                        <div class="feature-card-body">
+                            <div class="feature-card-title">第三步：选择模块</div>
+                            <div class="feature-card-desc">选择必修/选修课堂模块，找到对应积分项</div>
+                        </div>
+                    </div>
+                    <div class="feature-card step-card">
+                        <div class="step-badge">4</div>
+                        <div class="feature-card-img" onclick="openLightbox(this)">
+                            <img src="https://aka.doubaocdn.com/s/6VrV1wi5Vx" alt="填写申报" loading="lazy">
+                        </div>
+                        <div class="feature-card-body">
+                            <div class="feature-card-title">第四步：填写申报</div>
+                            <div class="feature-card-desc">填写信息、上传证书证明材料，提交申请</div>
+                        </div>
+                    </div>
+                    <div class="feature-card step-card">
+                        <div class="step-badge">5</div>
+                        <div class="feature-card-img" onclick="openLightbox(this)">
+                            <img src="https://aka.doubaocdn.com/s/KDnL1wi5Vx" alt="查看进度" loading="lazy">
+                        </div>
+                        <div class="feature-card-body">
+                            <div class="feature-card-title">第五步：查看进度</div>
+                            <div class="feature-card-desc">班级审核→学院审核两级流程，通过自动发放积分</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="tips-box" style="margin-top: 24px;">
+                    <strong>学分换算规则：</strong>平台统一标准 60积分 = 1第二课堂学分，审核通过后积分自动发放并折算计入总学分。
+                </div>
+            </div>
+
+            <!-- ========================================== -->
+            <!-- 模块四：第二课堂成绩单 -->
+            <!-- ========================================== -->
+            <div class="module-section" id="module-report">
+                <div class="module-title">📈 第二课堂成绩单</div>
+                <div class="module-entry">
+                    <strong>入口：</strong>成绩单页面 → 第二课堂成绩单，可视化展示个人成长数据
+                </div>
+                <div class="card-grid">
+                    <div class="feature-card">
+                        <div class="feature-card-img" onclick="openLightbox(this)">
+                            <img src="https://aka.doubaocdn.com/s/dHGY1wi5Vx" alt="学分完成进度" loading="lazy">
+                        </div>
+                        <div class="feature-card-body">
+                            <div class="feature-card-title">学分完成进度</div>
+                            <div class="feature-card-desc">直观展示必修/选修学分完成比例、当前总学分</div>
+                        </div>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-card-img" onclick="openLightbox(this)">
+                            <img src="https://aka.doubaocdn.com/s/UoTi1wi5Vx" alt="雷达图能力分析" loading="lazy">
+                        </div>
+                        <div class="feature-card-body">
+                            <div class="feature-card-title">雷达图能力分析</div>
+                            <div class="feature-card-desc">六大模块能力雷达图，分学年成绩统计一目了然</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========================================== -->
+            <!-- 其他板块：平台系统说明 -->
+            <!-- ========================================== -->
+            <div class="info-card" id="module-system">
+                <h2>三、平台系统说明</h2>
+                <h3>1. 学生端操作系统分类</h3>
+                <ul>
+                    <li><strong>移动端系统：</strong>校园APP（安卓/iOS双端适配），全部趣活动、积分功能完整开放，是学生主要使用渠道</li>
+                    <li><strong>电脑网页端系统：</strong>PC官网后台可查询成绩单、导出积分报表，仅具备查询权限，无法进行活动报名等操作</li>
+                </ul>
+                <h3>2. 功能系统分类划分</h3>
+                <ul>
+                    <li><strong>活动运营系统：</strong>活动发布、报名管理、签到核验、互动功能、获奖公示</li>
+                    <li><strong>积分申报系统：</strong>自主积分申请、两级审核流程、积分自动换算</li>
+                    <li><strong>个人档案系统：</strong>活动参与记录、电子证书存档、积分流水明细、综合成绩单</li>
+                    <li><strong>通知推送系统：</strong>活动开始提醒、审核结果通知、学分达标预警</li>
+                </ul>
+                <h3>3. 浏览器/APP适配要求</h3>
+                <p>PC网页端推荐使用 Chrome、Edge、360极速浏览器；移动端请更新校园APP至最新版本，旧版本可能存在功能缺失或显示异常。</p>
+            </div>
+
+            <!-- ========================================== -->
+            <!-- 其他板块：常见问题FAQ（折叠展开） -->
+            <!-- ========================================== -->
+            <div class="info-card" id="module-faq">
+                <h2>四、常见问题FAQ</h2>
+                <div class="faq-list">
+                    <div class="faq-item open">
+                        <div class="faq-question" onclick="toggleFaq(this)">
+                            <span>Q1：报名后无法签到是什么原因？</span>
+                            <span class="arrow">▼</span>
+                        </div>
+                        <div class="faq-answer">
+                            <p>A：需在主办方设置的签到时间区间内扫码，超出起止时间签到码自动失效；未完成报名的学生无签到权限。</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFaq(this)">
+                            <span>Q2：积分申请被驳回如何处理？</span>
+                            <span class="arrow">▼</span>
+                        </div>
+                        <div class="faq-answer">
+                            <p>A：在「我的申请」中查看驳回备注说明，补充完整证明材料后重新提交申报即可。</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFaq(this)">
+                            <span>Q3：第二课堂学分不够影响毕业吗？</span>
+                            <span class="arrow">▼</span>
+                        </div>
+                        <div class="faq-answer">
+                            <p>A：按照学校人才培养方案规定，需完成规定的必修、选修第二课堂学分方可顺利毕业。</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFaq(this)">
+                            <span>Q4：忘记签到可以补签吗？</span>
+                            <span class="arrow">▼</span>
+                        </div>
+                        <div class="faq-answer">
+                            <p>A：需联系活动主办方老师，由后台管理员手动补签，学生端无自助补签权限。</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFaq(this)">
+                            <span>Q5：活动获得的积分什么时候到账？</span>
+                            <span class="arrow">▼</span>
+                        </div>
+                        <div class="faq-answer">
+                            <p>A：活动结束并经主办方审核通过后，积分自动发放到个人账户，可在「我的积分」中查看明细。</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFaq(this)">
+                            <span>Q6：如何下载电子证书？</span>
+                            <span class="arrow">▼</span>
+                        </div>
+                        <div class="faq-answer">
+                            <p>A：在「我的奖项」页面，点击证书图片即可查看大图，长按图片可保存到手机相册，或点击下载按钮保存。</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFaq(this)">
+                            <span>Q7：报名活动后能否取消报名？</span>
+                            <span class="arrow">▼</span>
+                        </div>
+                        <div class="faq-answer">
+                            <p>A：活动报名成功后，若活动尚未开始且在报名截止时间之前，可以在活动详情页点击取消报名；活动开始后或报名截止后无法取消。</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFaq(this)">
+                            <span>Q8：忘记登录密码怎么办？</span>
+                            <span class="arrow">▼</span>
+                        </div>
+                        <div class="faq-answer">
+                            <p>A：在登录页面点击「忘记密码」，通过绑定的手机号或邮箱找回密码，或联系学院团委老师协助重置。</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFaq(this)">
+                            <span>Q9：同一个活动可以重复报名吗？</span>
+                            <span class="arrow">▼</span>
+                        </div>
+                        <div class="faq-answer">
+                            <p>A：每个活动每人限报名一次，重复报名无效。如需修改报名信息，需先取消报名后重新报名（仅限报名截止前）。</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFaq(this)">
+                            <span>Q10：积分申报需要上传哪些材料？</span>
+                            <span class="arrow">▼</span>
+                        </div>
+                        <div class="faq-answer">
+                            <p>A：需上传与申报内容相关的证明材料，包括活动证书、获奖证明、实践报告、成绩单等，材料需清晰完整，便于审核。</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFaq(this)">
+                            <span>Q11：如何查看活动获奖名单？</span>
+                            <span class="arrow">▼</span>
+                        </div>
+                        <div class="faq-answer">
+                            <p>A：活动结束后，获奖名单会在活动详情页「获奖公示」板块展示，同时会通过消息通知获奖学生。</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFaq(this)">
+                            <span>Q12：签到失败怎么办？</span>
+                            <span class="arrow">▼</span>
+                        </div>
+                        <div class="faq-answer">
+                            <p>A：签到失败可能是网络问题、定位权限未开启或签到二维码已过期。请检查网络连接，确保手机定位权限已开启，联系活动负责人重新获取签到二维码。</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFaq(this)">
+                            <span>Q13：积分可以兑换什么？</span>
+                            <span class="arrow">▼</span>
+                        </div>
+                        <div class="faq-answer">
+                            <p>A：积分主要用于第二课堂学分认定，60积分=1第二课堂学分。具体兑换规则请参考《第二课堂学分认定对照表》。</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFaq(this)">
+                            <span>Q14：活动报名名额已满怎么办？</span>
+                            <span class="arrow">▼</span>
+                        </div>
+                        <div class="faq-answer">
+                            <p>A：活动名额已满后报名通道会自动关闭，建议关注后续类似活动或联系主办方咨询是否有加票名额。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========================================== -->
+            <!-- 其他板块：资料下载中心 -->
+            <!-- ========================================== -->
+            <div class="info-card" id="module-download">
+                <h2>五、资料下载中心</h2>
+                <div class="download-grid">
+                    <div class="download-item">
+                        <div class="download-item-left">
+                            <div class="download-icon">📄</div>
+                            <div class="download-info">
+                                <div class="download-title">《趣活动学生端使用手册PDF完整版》</div>
+                                <div class="download-desc">详细介绍平台各项功能的使用方法</div>
+                            </div>
+                        </div>
+                        <button class="download-btn" onclick="openLink('file:///C:/Users/windows/Desktop/学生参与活动与申请积分使用手册-学生版.pdf')">立即打开 / 下载</button>
+                    </div>
+                    <div class="download-item">
+                        <div class="download-item-left">
+                            <div class="download-icon">📄</div>
+                            <div class="download-info">
+                                <div class="download-title">《第二课堂积分申报标准细则》</div>
+                                <div class="download-desc">积分申报相关标准与规则说明</div>
+                            </div>
+                        </div>
+                        <button class="download-btn" onclick="openLink('https://aka.doubaocdn.com/s/Qn0K1wi5VA')">立即打开 / 下载</button>
+                    </div>
+                    <div class="download-item">
+                        <div class="download-item-left">
+                            <div class="download-icon">📱</div>
+                            <div class="download-info">
+                                <div class="download-title">校园APP安卓/iOS安装包</div>
+                                <div class="download-desc">趣活动平台移动客户端下载</div>
+                            </div>
+                        </div>
+                        <button class="download-btn" onclick="openLink('https://campusmart.wisedu.com')">立即打开 / 下载</button>
+                    </div>
+                    <div class="download-item">
+                        <div class="download-item-left">
+                            <div class="download-icon">📋</div>
+                            <div class="download-info">
+                                <div class="download-title">积分申报材料模板</div>
+                                <div class="download-desc">证书、实践证明等模板文件</div>
+                            </div>
+                        </div>
+                        <button class="download-btn" onclick="openLink('https://aka.doubaocdn.com/s/Qn0K1wi5VA')">立即打开 / 下载</button>
+                    </div>
+                    <div class="download-item">
+                        <div class="download-item-left">
+                            <div class="download-icon">📊</div>
+                            <div class="download-info">
+                                <div class="download-title">第二课堂学分认定对照表</div>
+                                <div class="download-desc">积分与学分对应关系说明</div>
+                            </div>
+                        </div>
+                        <button class="download-btn" onclick="openLink('https://aka.doubaocdn.com/s/Qn0K1wi5VA')">立即打开 / 下载</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========================================== -->
+            <!-- 其他板块：关于平台 -->
+            <!-- ========================================== -->
+            <div class="info-card" id="module-about">
+                <h2>六、关于本平台</h2>
+                <p>桂林信息科技学院第二课堂「趣活动」平台由校团委统一运营管理，面向全体在校学生实现第二课堂活动、积分、成绩一体化线上管理。如有系统故障、功能建议可联系校团委二课管理中心反馈。</p>
+                <p><strong>咨询办公时间：</strong>工作日 9:00-12:00，14:30-17:30</p>
+                <p><strong>技术支持：</strong>校团委二课管理中心</p>
+            </div>
+
+        </div>
+
+        <!-- 侧边目录导航 -->
+        <div class="side-nav">
+            <div class="side-nav-title">📋 快速导航</div>
+            <ul class="side-nav-list">
+                <li><a href="#module-activity" class="active">校园活动参与</a></li>
+                <li><a href="#module-my">我的中心</a></li>
+                <li><a href="#module-apply">积分自主申请</a></li>
+                <li><a href="#module-report">第二课堂成绩单</a></li>
+                <li><a href="#module-system">平台系统说明</a></li>
+                <li><a href="#module-faq">常见问题FAQ</a></li>
+                <li><a href="#module-download">资料下载中心</a></li>
+                <li><a href="#module-about">关于平台</a></li>
+            </ul>
+        </div>
+
+    </div>
+
+    <!-- 可编辑区域继续 -->
+    <div contenteditable="true"></div>
+
+    <!-- 图片放大查看层 -->
+    <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+        <button class="lightbox-close" onclick="closeLightbox()">×</button>
+        <img id="lightbox-img" src="" alt="大图查看">
+    </div>
+
+    <!-- 回到顶部按钮 -->
+    <div class="back-to-top" id="backToTop" onclick="scrollToTop()">
+        ↑
+    </div>
+
+    <!-- 底部页脚 -->
+    <footer>
+        <p>桂林信息科技学院 校团委 版权所有 © 2026 第二课堂综合管理平台</p>
+        <p>桂林信息科技学院 地址：桂林市临桂区岩图路9号</p>
+        <p>校团委办公室 0773-8100527 | 技术支持：校团委二课管理中心</p>
+    </footer>
+
+    <script>
+        // ========== 图片放大查看 ==========
+        function openLightbox(el) {
+            var img = el.querySelector('img');
+            document.getElementById('lightbox-img').src = img.src;
+            document.getElementById('lightbox').classList.add('show');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeLightbox() {
+            document.getElementById('lightbox').classList.remove('show');
+            document.body.style.overflow = '';
+        }
+
+        // ========== 回到顶部 ==========
+        var backToTopBtn = document.getElementById('backToTop');
+        window.addEventListener('scroll', function() {
+            if (window.scrollY > 300) {
+                backToTopBtn.classList.add('show');
+            } else {
+                backToTopBtn.classList.remove('show');
+            }
+            // 侧边目录高亮
+            updateSideNavActive();
+            // 标签导航高亮
+            updateTabNavActive();
+        });
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function openLink(url) {
+            try {
+                if (url.startsWith('file://')) {
+                    window.location.href = url;
+                } else {
+                    var win = window.open(url, '_blank');
+                    if (win) {
+                        win.focus();
+                    } else {
+                        window.location.href = url;
+                    }
+                }
+            } catch (e) {
+                window.location.href = url;
+            }
+        }
+
+        // ========== 标签导航点击跳转 ==========
+        var tabItems = document.querySelectorAll('.tab-nav-item');
+        tabItems.forEach(function(item) {
+            item.addEventListener('click', function() {
+                var target = this.getAttribute('data-target');
+                var el = document.getElementById(target);
+                if (el) {
+                    el.scrollIntoView({ behavior: 'smooth' });
+                }
+                // 切换激活状态
+                tabItems.forEach(function(t) { t.classList.remove('active'); });
+                this.classList.add('active');
+            });
+        });
+
+        // ========== 侧边目录高亮 ==========
+        function updateSideNavActive() {
+            var sections = document.querySelectorAll('.module-section, .info-card');
+            var sideLinks = document.querySelectorAll('.side-nav-list a');
+            var current = '';
+            sections.forEach(function(section) {
+                var sectionTop = section.offsetTop - 200;
+                if (window.scrollY >= sectionTop) {
+                    current = section.getAttribute('id');
+                }
+            });
+            sideLinks.forEach(function(link) {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + current) {
+                    link.classList.add('active');
+                }
+            });
+        }
+
+        // ========== 标签导航高亮 ==========
+        function updateTabNavActive() {
+            var sections = ['module-activity', 'module-my', 'module-apply', 'module-report', 'module-system', 'module-faq'];
+            var current = 'module-activity';
+            sections.forEach(function(id) {
+                var el = document.getElementById(id);
+                if (el) {
+                    var sectionTop = el.offsetTop - 200;
+                    if (window.scrollY >= sectionTop) {
+                        current = id;
+                    }
+                }
+            });
+            tabItems.forEach(function(item) {
+                item.classList.remove('active');
+                if (item.getAttribute('data-target') === current) {
+                    item.classList.add('active');
+                }
+            });
+        }
+
+        // ========== FAQ折叠展开 ==========
+        function toggleFaq(el) {
+            var item = el.parentElement;
+            item.classList.toggle('open');
+        }
+
+        // ========== 搜索功能 ==========
+        function searchContent() {
+            var keyword = document.getElementById('searchInput').value.trim();
+            if (!keyword) return;
+            
+            // 简单搜索：滚动到第一个包含关键词的模块
+            var titles = document.querySelectorAll('.feature-card-title, .module-title, .info-card h2, .faq-question');
+            var found = false;
+            titles.forEach(function(title) {
+                if (!found && title.textContent.indexOf(keyword) > -1) {
+                    title.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    title.style.background = '#fff59d';
+                    setTimeout(function() { title.style.background = ''; }, 2000);
+                    found = true;
+                }
+            });
+            if (!found) {
+                alert('未找到相关内容');
+            }
+        }
+        // 回车搜索
+        document.getElementById('searchInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                searchContent();
+            }
+        });
+    </script>
+
+</body>
+</html>
